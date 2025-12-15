@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Authority Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">✈️</div>
+                <div class="logo-text">Airport Authority</div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link active" onclick="showSection('dashboard')">📊 Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showSection('airports')">🏢 Airports</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showSection('airlines')">🛫 Airlines</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showSection('terminals')">🚪 Terminals</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showSection('flights')">✈️ Flights</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showSection('passengers')">👥 Passengers</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showSection('tickets')">🎫 Tickets</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showSection('employees')">👔 Employees</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="content-section active">
+                <div class="header">
+                    <h1>Dashboard</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-secondary">🔄 Refresh</button>
+                        <button class="btn btn-primary">📥 Export</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card airport">
+                        <div class="stat-label">Total Airports</div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-change">↑ 2 this month</div>
+                    </div>
+                    <div class="stat-card flight">
+                        <div class="stat-label">Active Flights</div>
+                        <div class="stat-value">156</div>
+                        <div class="stat-change">↑ 12 today</div>
+                    </div>
+                    <div class="stat-card passenger">
+                        <div class="stat-label">Total Passengers</div>
+                        <div class="stat-value">45,234</div>
+                        <div class="stat-change">↑ 8.5% this week</div>
+                    </div>
+                    <div class="stat-card employee">
+                        <div class="stat-label">Staff Members</div>
+                        <div class="stat-value">1,820</div>
+                        <div class="stat-change">→ No change</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">Recent Flights</div>
+                        <button class="btn btn-primary">View All</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Flight ID</th>
+                                <th>Flight Number</th>
+                                <th>Airline</th>
+                                <th>Departure</th>
+                                <th>Arrival</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>FL001</td>
+                                <td>PK-101</td>
+                                <td>Pakistan International Airlines</td>
+                                <td>14:30</td>
+                                <td>18:45</td>
+                                <td><span class="badge badge-success">On Time</span></td>
+                            </tr>
+                            <tr>
+                                <td>FL002</td>
+                                <td>EK-205</td>
+                                <td>Emirates</td>
+                                <td>15:00</td>
+                                <td>19:15</td>
+                                <td><span class="badge badge-success">On Time</span></td>
+                            </tr>
+                            <tr>
+                                <td>FL003</td>
+                                <td>QR-303</td>
+                                <td>Qatar Airways</td>
+                                <td>16:20</td>
+                                <td>20:30</td>
+                                <td><span class="badge badge-warning">Delayed</span></td>
+                            </tr>
+                            <tr>
+                                <td>FL004</td>
+                                <td>BA-401</td>
+                                <td>British Airways</td>
+                                <td>17:00</td>
+                                <td>21:00</td>
+                                <td><span class="badge badge-success">On Time</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Airports Section -->
+            <div id="airports" class="content-section">
+                <div class="header">
+                    <h1>Airports Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="toggleModal('airportModal')">+ Add Airport</button>
+                    </div>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search airports...">
+                        <button class="btn btn-secondary">🔍</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">All Airports</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Airport ID</th>
+                                <th>Name</th>
+                                <th>City</th>
+                                <th>Country</th>
+                                <th>IATA Code</th>
+                                <th>ICAO Code</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>AP001</td>
+                                <td>Benazir Bhutto International Airport</td>
+                                <td>Islamabad</td>
+                                <td>Pakistan</td>
+                                <td>ISB</td>
+                                <td>OPRN</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>AP002</td>
+                                <td>Muhammad Ali Jinnah International Airport</td>
+                                <td>Karachi</td>
+                                <td>Pakistan</td>
+                                <td>KHI</td>
+                                <td>OPKC</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>AP003</td>
+                                <td>Allama Iqbal International Airport</td>
+                                <td>Lahore</td>
+                                <td>Pakistan</td>
+                                <td>LHE</td>
+                                <td>OPLA</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Airlines Section -->
+            <div id="airlines" class="content-section">
+                <div class="header">
+                    <h1>Airlines Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="toggleModal('airlineModal')">+ Add Airline</button>
+                    </div>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search airlines...">
+                        <button class="btn btn-secondary">🔍</button>
+                    </div>
+                </div>
+
+                <div class="entity-grid">
+                    <div class="entity-card">
+                        <h3>Pakistan International Airlines</h3>
+                        <p>
+                            <strong>Airline ID:</strong> AL001<br>
+                            <strong>Country:</strong> Pakistan<br>
+                            <strong>IATA Code:</strong> PK<br>
+                            <strong>Fleet Size:</strong> 45 Aircraft
+                        </p>
+                        <div class="entity-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete">Delete</button>
+                        </div>
+                    </div>
+                    <div class="entity-card">
+                        <h3>Emirates</h3>
+                        <p>
+                            <strong>Airline ID:</strong> AL002<br>
+                            <strong>Country:</strong> United Arab Emirates<br>
+                            <strong>IATA Code:</strong> EK<br>
+                            <strong>Fleet Size:</strong> 276 Aircraft
+                        </p>
+                        <div class="entity-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete">Delete</button>
+                        </div>
+                    </div>
+                    <div class="entity-card">
+                        <h3>Qatar Airways</h3>
+                        <p>
+                            <strong>Airline ID:</strong> AL003<br>
+                            <strong>Country:</strong> Qatar<br>
+                            <strong>IATA Code:</strong> QR<br>
+                            <strong>Fleet Size:</strong> 240 Aircraft
+                        </p>
+                        <div class="entity-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terminals Section -->
+            <div id="terminals" class="content-section">
+                <div class="header">
+                    <h1>Terminals Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="toggleModal('terminalModal')">+ Add Terminal</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">Airport Terminals</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Terminal ID</th>
+                                <th>Terminal Name</th>
+                                <th>Airport ID</th>
+                                <th>Airport Name</th>
+                                <th>Gates</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>T001</td>
+                                <td>Terminal 1</td>
+                                <td>AP001</td>
+                                <td>Benazir Bhutto International Airport</td>
+                                <td>32</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>T002</td>
+                                <td>Terminal 2</td>
+                                <td>AP002</td>
+                                <td>Muhammad Ali Jinnah International Airport</td>
+                                <td>28</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Flights Section -->
+            <div id="flights" class="content-section">
+                <div class="header">
+                    <h1>Flights Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="toggleModal('flightModal')">+ Add Flight</button>
+                    </div>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search flights...">
+                        <button class="btn btn-secondary">🔍</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">All Flights</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Flight ID</th>
+                                <th>Flight Number</th>
+                                <th>Airline</th>
+                                <th>Departure</th>
+                                <th>Arrival</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>FL001</td>
+                                <td>PK-101</td>
+                                <td>Pakistan International Airlines</td>
+                                <td>14:30</td>
+                                <td>18:45</td>
+                                <td><span class="badge badge-success">On Time</span></td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>FL002</td>
+                                <td>EK-205</td>
+                                <td>Emirates</td>
+                                <td>15:00</td>
+                                <td>19:15</td>
+                                <td><span class="badge badge-success">On Time</span></td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>FL003</td>
+                                <td>QR-303</td>
+                                <td>Qatar Airways</td>
+                                <td>16:20</td>
+                                <td>20:30</td>
+                                <td><span class="badge badge-warning">Delayed</span></td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Passengers Section -->
+            <div id="passengers" class="content-section">
+                <div class="header">
+                    <h1>Passengers Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="toggleModal('passengerModal')">+ Add Passenger</button>
+                    </div>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search passengers...">
+                        <button class="btn btn-secondary">🔍</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">All Passengers</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Passenger ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Passport #</th>
+                                <th>Nationality</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>PS001</td>
+                                <td>Ahmed</td>
+                                <td>Khan</td>
+                                <td>PK-12345678</td>
+                                <td>Pakistan</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>PS002</td>
+                                <td>Fatima</td>
+                                <td>Ali</td>
+                                <td>PK-87654321</td>
+                                <td>Pakistan</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>PS003</td>
+                                <td>John</td>
+                                <td>Smith</td>
+                                <td>US-99887766</td>
+                                <td>United States</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tickets Section -->
+            <div id="tickets" class="content-section">
+                <div class="header">
+                    <h1>Tickets Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="toggleModal('ticketModal')">+ Add Ticket</button>
+                    </div>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search tickets...">
+                        <button class="btn btn-secondary">🔍</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="table-title">All Tickets</div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Seat Number</th>
+                                <th>Passenger</th>
+                                <th>Flight</th>
+                                <th>Booking Date</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>TK001</td>
+                                <td>12A</td>
+                                <td>Ahmed Khan</td>
+                                <td>PK-101</td>
+                                <td>2024-12-01</td>
+                                <td>$450</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>TK002</td>
+                                <td>15C</td>
+                                <td>Fatima Ali</td>
+                                <td>PK-101</td>
+                                <td>2024-12-02</td>
+                                <td>$450</td>
+                                <td>
+                                    <button class="btn-edit" style="padding: 6px 12px; border: none; background: #667eea; color: white; border-radius: 3px; cursor: pointer;">Edit</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Employees Section -->
+            <div id="employees" class="content-section">
+                <div class="header">
+                    <h1>Employees Management</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="toggleModal('employeeModal')">+ Add Employee</button>
+                    </div>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search employees...">
+                        <button class="btn btn-secondary">🔍</button>
+                    </div>
+                </div>
+
+                <div class="entity-grid">
+                    <div class="entity-card">
+                        <h3>Muhammad Hassan</h3>
+                        <p>
+                            <strong>Employee ID:</strong> EMP001<br>
+                            <strong>Role:</strong> Manager<br>
+                            <strong>Department:</strong> Operations<br>
+                            <strong>Airport:</strong> Islamabad
+                        </p>
+                        <div class="entity-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete">Delete</button>
+                        </div>
+                    </div>
+                    <div class="entity-card">
+                        <h3>Sara Malik</h3>
+                        <p>
+                            <strong>Employee ID:</strong> EMP002<br>
+                            <strong>Role:</strong> Customer Service</strong><br>
+                            <strong>Department:</strong> Customer Support<br>
+                            <strong>Airport:</strong> Karachi
+                        </p>
+                        <div class="entity-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete">Delete</button>
+                        </div>
+                    </div>
+                    <div class="entity-card">
+                        <h3>Ali Raza</h3>
+                        <p>
+                            <strong>Employee ID:</strong> EMP003<br>
+                            <strong>Role:</strong> Security Officer<br>
+                            <strong>Department:</strong> Security<br>
+                            <strong>Airport:</strong> Lahore
+                        </p>
+                        <div class="entity-actions">
+                            <button class="btn-edit">Edit</button>
+                            <button class="btn-delete">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Airport Modal -->
+    <div id="airportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Airport</h2>
+                <button class="close-btn" onclick="toggleModal('airportModal')">×</button>
+            </div>
+            <form class="form-container" style="max-width: 100%; padding: 0;">
+                <div class="form-group">
+                    <label>Airport ID</label>
+                    <input type="text" placeholder="e.g., AP001" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Airport Name</label>
+                        <input type="text" placeholder="Full airport name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" placeholder="City name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" placeholder="Country name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>IATA Code</label>
+                        <input type="text" placeholder="e.g., ISB" maxlength="3" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ICAO Code</label>
+                    <input type="text" placeholder="e.g., OPRN" maxlength="4" required>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Airport</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="toggleModal('airportModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Airline Modal -->
+    <div id="airlineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Airline</h2>
+                <button class="close-btn" onclick="toggleModal('airlineModal')">×</button>
+            </div>
+            <form class="form-container" style="max-width: 100%; padding: 0;">
+                <div class="form-group">
+                    <label>Airline ID</label>
+                    <input type="text" placeholder="e.g., AL001" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Airline Name</label>
+                        <input type="text" placeholder="Full airline name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text" placeholder="Country name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>IATA Code</label>
+                    <input type="text" placeholder="e.g., PK" maxlength="2" required>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Airline</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="toggleModal('airlineModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Terminal Modal -->
+    <div id="terminalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Terminal</h2>
+                <button class="close-btn" onclick="toggleModal('terminalModal')">×</button>
+            </div>
+            <form class="form-container" style="max-width: 100%; padding: 0;">
+                <div class="form-group">
+                    <label>Terminal ID</label>
+                    <input type="text" placeholder="e.g., T001" required>
+                </div>
+                <div class="form-group">
+                    <label>Terminal Name</label>
+                    <input type="text" placeholder="e.g., Terminal 1" required>
+                </div>
+                <div class="form-group">
+                    <label>Airport ID</label>
+                    <select required>
+                        <option>Select an airport</option>
+                        <option>AP001 - Benazir Bhutto International Airport</option>
+                        <option>AP002 - Muhammad Ali Jinnah International Airport</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Terminal</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="toggleModal('terminalModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Flight Modal -->
+    <div id="flightModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Flight</h2>
+                <button class="close-btn" onclick="toggleModal('flightModal')">×</button>
+            </div>
+            <form class="form-container" style="max-width: 100%; padding: 0;">
+                <div class="form-group">
+                    <label>Flight ID</label>
+                    <input type="text" placeholder="e.g., FL001" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Flight Number</label>
+                        <input type="text" placeholder="e.g., PK-101" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Airline</label>
+                        <select required>
+                            <option>Select an airline</option>
+                            <option>Pakistan International Airlines</option>
+                            <option>Emirates</option>
+                            <option>Qatar Airways</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Departure Time</label>
+                        <input type="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Arrival Time</label>
+                        <input type="time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select required>
+                        <option>On Time</option>
+                        <option>Delayed</option>
+                        <option>Cancelled</option>
+                        <option>Boarding</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Flight</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="toggleModal('flightModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Passenger Modal -->
+    <div id="passengerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Passenger</h2>
+                <button class="close-btn" onclick="toggleModal('passengerModal')">×</button>
+            </div>
+            <form class="form-container" style="max-width: 100%; padding: 0;">
+                <div class="form-group">
+                    <label>Passenger ID</label>
+                    <input type="text" placeholder="e.g., PS001" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" placeholder="First name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" placeholder="Last name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Passport Number</label>
+                    <input type="text" placeholder="Passport number" required>
+                </div>
+                <div class="form-group">
+                    <label>Nationality</label>
+                    <input type="text" placeholder="Nationality" required>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Passenger</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="toggleModal('passengerModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Ticket Modal -->
+    <div id="ticketModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Ticket</h2>
+                <button class="close-btn" onclick="toggleModal('ticketModal')">×</button>
+            </div>
+            <form class="form-container" style="max-width: 100%; padding: 0;">
+                <div class="form-group">
+                    <label>Ticket ID</label>
+                    <input type="text" placeholder="e.g., TK001" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Seat Number</label>
+                        <input type="text" placeholder="e.g., 12A" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Passenger</label>
+                        <select required>
+                            <option>Select a passenger</option>
+                            <option>Ahmed Khan</option>
+                            <option>Fatima Ali</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Flight</label>
+                        <select required>
+                            <option>Select a flight</option>
+                            <option>PK-101</option>
+                            <option>EK-205</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="number" placeholder="Price" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Booking Date</label>
+                    <input type="date" required>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Ticket</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="toggleModal('ticketModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Employee Modal -->
+    <div id="employeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Employee</h2>
+                <button class="close-btn" onclick="toggleModal('employeeModal')">×</button>
+            </div>
+            <form class="form-container" style="max-width: 100%; padding: 0;">
+                <div class="form-group">
+                    <label>Employee ID</label>
+                    <input type="text" placeholder="e.g., EMP001" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <input type="text" placeholder="e.g., Manager" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Department</label>
+                        <select required>
+                            <option>Operations</option>
+                            <option>Customer Support</option>
+                            <option>Security</option>
+                            <option>Maintenance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Airport</label>
+                        <select required>
+                            <option>AP001 - Islamabad</option>
+                            <option>AP002 - Karachi</option>
+                            <option>AP003 - Lahore</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Add Employee</button>
+                    <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="toggleModal('employeeModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
